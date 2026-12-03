@@ -1,92 +1,70 @@
-# OpenRCT2 Style Manager (v0.1.0-beta)
+# OpenRCT2 Style Manager
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![OpenRCT2](https://img.shields.io/badge/OpenRCT2-v0.4.0%2B-green.svg)](https://openrct2.io)
-[![Release](https://img.shields.io/github/v/release/ReaLFoxy/openrct2-style-manager?include_prereleases)](https://github.com/ReaLFoxy/openrct2-style-manager/releases)
-
-A comprehensive theme, color scheme, and real-time aesthetic management plugin for [OpenRCT2](https://openrct2.io).
+A comprehensive theme, multi-scheme track designer, and real-time aesthetic management plugin for [OpenRCT2](https://openrct2.io).
 
 ---
 
-## 🌟 Credits & Authors
+## 🌟 Credits & Acknowledgements
 
-* **Lead Developer:** [ReaLFoxy](https://github.com/ReaLFoxy)
-* **AI Coding Partner:** Google Gemini 3.8 Flash (High)
-
----
-
-## 💡 About Style Manager
-
-**Style Manager** is designed to give park architects total artistic control over rides, vehicles, scenery, and guests in OpenRCT2. Instead of manually adjusting color pickers for every single ride piece and vehicle, Style Manager provides curated color harmonies, multi-scheme track designers, and a real-time 60 FPS RGB Chroma animation engine.
+* **Author & Project:** Created by **[ReaLFoxy](https://github.com/ReaLFoxy)**.
+* **AI Coding Assistance:** Developed with **Google Gemini 3.8 Flash (High)**.
 
 ---
 
-## ✨ Features
+## ⚙️ How It Works
 
-### 🎨 Tab 1: Themes & Custom Palette
-* **6 Curated Style Presets**:
-  * 🟣 **Cyber Neon**: Electric violet track with cyan rails & stealth black supports
-  * 🔴 **Classic Crimson**: Ruby red track with wine ties, white trim & gold accents
-  * 🔵 **Ocean Marine**: Deep navy track with bright aqua rails & crisp white supports
-  * 🟢 **Forest Timber**: Forest green track with moss ties & dark timber supports
-  * 🟠 **Sunset Sunrise**: Radiant dark orange track with sunny yellow rails & coral supports
-  * ⚫ **Monochrome Stealth**: Matte black track with graphite rails & industrial grey supports
-* **Custom Palette Designer**:
-  * 5 persistent Save/Load preset slots.
-  * Full 32-color native OpenRCT2 palette picker for Main (Track/Body), Sub (Rails/Trim), and Support (Pillars/Tertiary).
-* **Flexible Scope & Target Selection**:
-  * Apply to **Single Selected Ride** or **All Rides in Park**.
-  * Selective component toggles: `Tracks`, `Vehicles`, `Stations`, `Guests, Stalls & Staff`.
+**Style Manager** gives park builders unified control over ride color schemes, alternative track palettes, and live RGB Chroma effects from a three-tab FlexUI interface.
 
----
+### Interface & Workflow
 
-### 🌈 Tab 2: Alternative Track Schemes (Alt 1, Alt 2, Alt 3)
-OpenRCT2 allows track rides (such as Corkscrew Coasters, Twister Coasters, and Hypercoasters) to display up to 4 distinct color schemes across different sections of the track (e.g. inversions, lift hills, brake runs).
-* **Automated Alt Scheme Generators**:
-  * **Inverted Accent**: Dynamically flips spine and rail accents.
-  * **Darker Tones**: High-contrast, deeply saturated shaded accents.
-  * **Lighter Pastels**: Soft, vibrant complementary highlights.
-  * **Tri-Tone Complement**: Harmonious three-way color wheel rotation.
-* **Manual Alt Palette Designer**:
-  * Design custom color sets for **Alternative Scheme 1**, **Alternative Scheme 2**, and **Alternative Scheme 3** individually.
-* **Alt Scheme Synchronization**:
-  * Choose whether unselected schemes follow the main color scheme or use dedicated custom variations.
-* **Batch Apply**:
-  * One-click apply to the selected ride or across the entire park.
+1. **Tab 1 — Themes & Custom Palette:**
+   * **6 Curated Style Presets:**
+     * **Cyber Neon:** Electric violet track with cyan rails and black supports.
+     * **Classic Crimson:** Ruby red track with wine ties, white trim, and gold accents.
+     * **Ocean Marine:** Deep navy track with bright aqua rails and crisp white supports.
+     * **Forest Timber:** Forest green track with moss ties and dark timber supports.
+     * **Sunset Sunrise:** Radiant dark orange track with sunny yellow rails and coral supports.
+     * **Monochrome Stealth:** Matte black track with graphite rails and industrial grey supports.
+   * **Custom Palette Designer:** 5 persistent Save/Load preset slots with OpenRCT2's full 32-color picker for Main (Track/Body), Sub (Rails/Trim), and Support (Pillars/Tertiary).
+   * **Flexible Target Scope:** Apply to **Single Selected Ride** or **All Rides in Park**, with selective toggles for `Tracks`, `Vehicles`, `Stations`, and `Guests, Stalls & Staff`.
+2. **Tab 2 — Alternative Track Schemes (Alt 1, Alt 2, Alt 3):**
+   * **Automated Alt Scheme Generators:** One-click generation for **Inverted Accent**, **Darker Tones**, **Lighter Pastels**, and **Tri-Tone Complement**.
+   * **Manual Alt Palette Designer:** Configure individual color palettes for **Alternative Scheme 1**, **Alternative Scheme 2**, and **Alternative Scheme 3**.
+   * **Synchronization & Batch Apply:** Sync unused schemes with the main scheme or apply custom alt sets across a single ride or the whole park.
+3. **Tab 3 — Real-Time Rainbow RGB Chroma FX:**
+   * **Dual FX Modes:** **Smooth Breathing RGB** (32-step serpentine palette cycle) and **Classic Rainbow** (9-step spectrum cycle).
+   * **Vehicle Animation Modes:**
+     * **Per Car (Rainbow Cars):** Colors flow backward along each train dynamically across any train length (`1` to `N` cars).
+     * **Per Train (Distinct Trains):** Each train cycles with a harmonized phase offset.
+     * **All Same (Synchronized):** Synchronous train-wide color wave across the ride.
+     * **Automatic In-Game Sync:** Updates OpenRCT2's `vehicleColourSettings` automatically to match the chosen mode.
+   * **Multi-Target & Zero-Lag Engine:** Animates 12-slot track schemes, coaster/flat-ride vehicles, guest items, staff uniforms (Handyman, Mechanic, Security), and stall merchandise at **60 FPS** using direct in-memory `car.colours` updates, with `Slow (Chill Wave)`, `Normal (Classic Chroma)`, and `Fast (Hyper Gamer RGB)` speeds.
 
 ---
 
-### ⚡ Tab 3: Real-Time Rainbow RGB Chroma FX
-Experience dynamic, fluid, real-time color animations across your park running at a seamless **60 FPS**.
-* **Dual Animation FX Modes**:
-  * 🌊 **Smooth Breathing RGB**: 32-step serpentine traversal through OpenRCT2's native color palette grid, providing smooth, organic, breathing color transitions without harsh jumps.
-  * 🌈 **Classic Rainbow**: 9-step vibrant spectrum rotation.
-* **Intelligent Vehicle Animation**:
-  * **Per Car (차량마다 다른 색)**: Colors shift dynamically backward along the train from car to car in real time. Works dynamically with any train length ($1 \sim N$ cars)!
-  * **Per Train (편성마다 다른 색)**: Each train cycles with its own harmonized phase offset.
-  * **All Same (모든 차량 같은 색)**: Synchronous train-wide color cycle.
-  * **Automatic In-Game Sync**: Seamlessly syncs OpenRCT2's internal `vehicleColourSettings` to match the selected vehicle style mode.
-* **Multi-Target Animation**:
-  * **Tracks**: Synchronous 12-slot wave animation cycling Main and Alt 1–3 schemes across all coaster tracks simultaneously.
-  * **Vehicles**: Real-time coloring for roller coaster trains, tracked rides, and flat rides (Carousel, Ferris Wheel, Enterprise, etc.).
-  * **Guests, Staff & Shops**: Live color transitions for guest clothes, staff uniforms (Handyman, Mechanic, Security), umbrellas, and balloons, synchronized with stall sprites (Balloon Stalls, Souvenir Stalls, Hat Stalls, T-Shirt Stalls, Information Kiosks, and facilities).
-* **Speed Controls**:
-  * `Slow (Chill Wave)`
-  * `Normal (Classic Chroma)`
-  * `Fast (Hyper Gamer RGB)`
-* **Zero-Lag Architecture**:
-  * Moving coaster cars are updated via direct in-memory entity manipulation (`car.colours`), eliminating game action queue bottlenecks and guaranteeing **rock-solid 60 FPS** performance.
+## 🚀 Features in v0.1.0-beta
+
+* **Three-Tab Aesthetic Console:** Unified theme preset manager, Alternative Scheme 1–3 builder, and real-time 60 FPS RGB Chroma controller.
+* **Custom Persistent Slots:** Save and load up to 5 custom Main/Sub/Support color palettes inside OpenRCT2 park/plugin storage.
+* **Direct In-Memory Vehicle Updates:** Eliminates game action queue bottlenecks during live coaster animations.
+
+---
+
+## 📝 TODO
+
+- [x] **Initial Beta Release (`v0.1.0-beta`)**
+- [ ] **Preset Import/Export & Polish (`v1.0.0`)**
+  - Finalize UI polish, add shareable theme export/import, and stabilize all multi-scheme sync workflows for v1.0.0.
 
 ---
 
 ## 📥 Installation
 
-1. Download **`style-manager.js`** from the [GitHub Releases](https://github.com/ReaLFoxy/openrct2-style-manager/releases) or the [`dist/`](./dist/style-manager.js) folder.
-2. Place `style-manager.js` into your OpenRCT2 `plugin` folder:
-   * **Windows**: `Documents\OpenRCT2\plugin\`
-     *(e.g. `C:\Users\<YourUsername>\Documents\OpenRCT2\plugin\`)*
-   * **macOS**: `~/Library/Application Support/OpenRCT2/plugin/`
-   * **Linux**: `~/.config/OpenRCT2/plugin/`
+1. Download **`style-manager.js`** from [GitHub Releases](https://github.com/ReaLFoxy/openrct2-style-manager/releases). A repository copy is also available in [`dist/`](./dist/style-manager.js).
+2. Move `style-manager.js` into your OpenRCT2 `plugin` folder:
+   * **Windows:** `Documents\OpenRCT2\plugin\`
+   * **macOS:** `~/Library/Application Support/OpenRCT2/plugin/`
+   * **Linux:** `~/.config/OpenRCT2/plugin/`
 3. Launch OpenRCT2 and open **Style Manager** from the top map menu dropdown.
 
 ---
@@ -94,12 +72,13 @@ Experience dynamic, fluid, real-time color animations across your park running a
 ## 🛠️ Development & Building from Source
 
 ### Prerequisites
-* [Node.js](https://nodejs.org/) (v18+)
-* `npm`
-* Python 3.8+ (for build generator and syntax validation)
 
-### Commands
-```bash
+* [OpenRCT2](https://openrct2.io) v0.4.0 or newer.
+* [Node.js](https://nodejs.org/) (v18+) and `npm`.
+
+### Build & Run
+
+```powershell
 # Clone the repository
 git clone https://github.com/ReaLFoxy/openrct2-style-manager.git
 cd openrct2-style-manager
@@ -107,12 +86,24 @@ cd openrct2-style-manager
 # Install dependencies
 npm install
 
-# Build distribution bundle
-python ../scripts/build_style_manager_v033.py
+# Build production bundle (outputs to dist/style-manager.js)
+npm run build
 
-# Validate syntax
-python ../scripts/check_js_syntax.py dist/style-manager.js
+# Build development bundle directly to your OpenRCT2 plugin folder
+npm run build:dev
+
+# Watch mode for active development
+npm start
 ```
+
+---
+
+## 🔧 Troubleshooting
+
+| Symptom | Suggested Action |
+| --- | --- |
+| Plugin does not appear in map menu | Confirm `style-manager.js` is inside the OpenRCT2 `plugin/` directory and reload your park or restart OpenRCT2. |
+| Train cars all show one color in RGB mode | Check that **Per Car (Rainbow Cars)** is selected so `vehicleColourSettings` syncs per-car colors. |
 
 ---
 
